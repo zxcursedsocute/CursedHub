@@ -1,218 +1,135 @@
-local gui = loadstring(game:HttpGet("https://raw.githubusercontent.com/zxcursedsocute/UI-Library/refs/heads/main/UI-Library.txt"))()
+local UI_URL = "https://raw.githubusercontent.com/zxcursedsocute/UI-Library/refs/heads/main/Mini6"
 
-local Window = gui.CreateWindow("CursedHub - Main  ","",'590','v 1.0')
+local gui = loadstring(game:HttpGet(UI_URL))()
 
-Window:SetSavePath("zxcursedsocute", "Trollge Incident Fights Reborn.json")
+local window = gui.CreateWindow({
+    Name = "CursedHub - Main",
+    Description = "",
+    Size = 620,
+    Version = "v 1.0",
+    Theme = "Cursed"
+})
 
-local Discord = Window:AddTab("Info/Discord","Quests")
+local function runScript(url)
+    pcall(function()
+        loadstring(game:HttpGet(url))()
+    end)
+    window:Destroy()
+end
 
-Discord:AddParagraph("CursedHub","CursedHub is a free public script hub for Roblox")
+local infoTab = window:AddTab("Info/Discord", "Text")
 
-Discord:AddButton({
+infoTab:AddSection("CursedHub")
+
+infoTab:AddParagraph("CursedHub", "CursedHub is a free public script hub for Roblox")
+
+infoTab:AddButton({
     Name = "Copy Discord Link",
     Description = "for suggestions and bugs",
     Callback = function()
-        setclipboard("https://discord.gg/N9CYA7ma")
-        windows:Notification({
-            Name = 'Notfication',
-            Description = 'Text successfully copied to clipboard',
-            Type = 'Notification',
+        pcall(function() setclipboard("https://discord.gg/N9CYA7ma") end)
+        window:Notification({
+            Name = "Notification",
+            Description = "Text successfully copied to clipboard",
+            Type = "Notification",
             Duration = 10
         })
     end
 })
 
-local ChooseGameTab = Window:AddTab("Scripts","Misc")
+local scriptsTab = window:AddTab("Scripts", "Misc")
 
-ChooseGameTab:AddButton({
+scriptsTab:AddSection("Games")
+
+scriptsTab:AddButton({
     Name = "Forsaken",
     Description = "",
     Callback = function()
-		pcall(function()
-        loadstring(game:HttpGet("https://raw.githubusercontent.com/zxcursedsocute/Forsaken-Script/refs/heads/main/lua"))()
-		end)
-        Window:Destroy()
+        runScript("https://cursedhub.lol/Forsaken.lua")
     end
 })
 
-ChooseGameTab:AddButton({
+scriptsTab:AddButton({
     Name = "Fish it",
     Description = "",
     Callback = function()
-		pcall(function()
-        loadstring(game:HttpGet("https://raw.githubusercontent.com/zxcursedsocute/Fish-It/refs/heads/main/lua"))()
-		end)
-        Window:Destroy()
+        runScript("https://raw.githubusercontent.com/zxcursedsocute/Fish-It/refs/heads/main/lua")
     end
 })
 
-ChooseGameTab:AddButton({
+scriptsTab:AddButton({
     Name = "Trollge Multiverse",
     Description = "",
     Callback = function()
-		pcall(function()
-        loadstring(game:HttpGet("https://raw.githubusercontent.com/zxcursedsocute/Trollge-Multiverse/refs/heads/main/lua"))()
-		end)
-        Window:Destroy()
+        runScript("https://raw.githubusercontent.com/zxcursedsocute/Trollge-Multiverse/refs/heads/main/lua")
     end
 })
 
-ChooseGameTab:AddButton({
+scriptsTab:AddButton({
     Name = "Trollge Incident Fights Reborn",
     Description = "",
     Callback = function()
-		pcall(function()
-        loadstring(game:HttpGet("https://raw.githubusercontent.com/zxcursedsocute/Trollge-Incident-Fights-Reborn2-script/refs/heads/main/lua"))()
-		end)
-        Window:Destroy()
+        runScript("https://raw.githubusercontent.com/zxcursedsocute/Trollge-Incident-Fights-Reborn2-script/refs/heads/main/lua")
     end
 })
 
-ChooseGameTab:AddButton({
+scriptsTab:AddButton({
     Name = "World Of Trollge",
     Description = "",
     Callback = function()
-		pcall(function()
-        loadstring(game:HttpGet("https://raw.githubusercontent.com/zxcursedsocute/World-of-Trollge-script/refs/heads/main/lua"))()
-		end)
-        Window:Destroy()
+        runScript("https://raw.githubusercontent.com/zxcursedsocute/World-of-Trollge-script/refs/heads/main/lua")
     end
 })
 
-local Settings = Window:AddTab('UI settings','Settings')
+local settingsTab = window:AddTab("UI settings", "Settings")
 
-Settings:AddSection('Interface')
---windows:Blur()
-Settings:AddDropdown({
-	Name = 'Theme',
-	Description = 'Change the interface theme',
-	Options = {'Darkness','Dark','White','Black','Forsaken',"Forest 2021",'Germany 1941','Spooky'},
-	Default = 'Darkness',
-	Callback = function(select)
-		Window:SetTheme(select)
-	end
+settingsTab:AddSection("Interface")
+
+settingsTab:AddDropdown({
+    Name = "Theme",
+    Description = "Change the interface theme",
+    Options = {
+        "Cursed", "Darkness", "Dark", "White", "Black",
+        "Forest 2021", "Halloween", "New Year 2027",
+        "Two Time Femboy (by Mary)", "Jane Doe (by Entity)", "Skitty (by Cozy)",
+    },
+    Default = "Cursed",
+    Callback = function(theme) window:SetTheme(theme) end,
 })
 
-SetBlur = Settings:AddToggle({
-	Name = 'Blur',
-	Description = 'Need graphics level of 8 and above',
-	Callback = function(state)
-		if state  then
-			Window:BlurOff()
-		else
-			Window:Blur()
-		end
-	end
+settingsTab:AddToggle({
+    Name = "Transparency",
+    Description = "Change the background transparency",
+    Default = false,
+    Callback = function() window:ChangeBackgroundTransparance() end,
 })
 
-SetTrans = Settings:AddToggle({
-	Name = 'Transparance',
-	Description = 'Change The Background Transparance',
-	Callback = function(state)
-		Window:ChangeBackgroundTransparance()
-	end
+settingsTab:AddSection("Window")
+
+settingsTab:AddKeybind({
+    Name = "Minimize Window",
+    Description = "Minimize the window",
+    Default = Enum.KeyCode.RightControl,
+    Callback = function() window:Minimaze() end,
 })
 
-SetuserInfo = Settings:AddToggle({
-	Name = 'User info',
-	Description = 'Show info about your account',
-	Callback = function(state)
-		Window:UserInfo()
-	end
+settingsTab:AddKeybind({
+    Name = "Column Window",
+    Description = "Switch the window to column mode",
+    Default = Enum.KeyCode.RightShift,
+    Callback = function() window:ColumnWindow() end,
 })
 
-Settings:AddToggle({
-	Name = 'Search',
-	Description = 'Show the search',
-	Callback = function(state)
-		Window:ShowSearch()
-	end
+settingsTab:AddKeybind({
+    Name = "Close Window",
+    Description = "Close the window",
+    Default = Enum.KeyCode.LeftAlt,
+    Callback = function() window:Close() end,
 })
 
-Settings:AddSection('Window')
-
-Settings:AddKeybind({
-	Name = "Minimaze Window",
-	Description = "Change the window to minimaze",
-	Default = '',
-	Callback = function()
-		Window:Minimaze()
-	end
+window:Notification({
+    Name = "Notification",
+    Description = "Game not found in the hub, please select the required script",
+    Type = "Notification",
+    Duration = 10
 })
-
-Settings:AddKeybind({
-	Name = "Column Window",
-	Description = "Change the window to column",
-	Default = '',
-	Callback = function()
-		Window:ColumnWindow()
-	end
-})
-
-Settings:AddKeybind({
-	Name = "Close Window",
-	Description = "Close the Window",
-	Default = Enum.KeyCode.LeftAlt,
-	Callback = function()
-		Window:Close()
-	end
-})
-
-Settings:AddSection('Config')
-
-Settings:AddToggle({
-	Name = 'Load Config',
-	Description = 'loads the saved script settings',
-	Callback = function(state)
-	if state then
-		Window:LoadConfig("zxcursedsocute/Trollge Incident Fights Reborn.json")
-	end
-	end,
-})
-
-local SaveConfigCon = nil
-Settings:AddToggle({
-	Name = 'Save Config',
-	Description = 'Saves the current script settings',
-	Callback = function(state)
-		if SaveConfigCon then 
-            SaveConfigCon:Disconnect()
-            SaveConfigCon = nil
-		end
-	    if state then
-            Window:SaveConfig("zxcursedsocute","Trollge Incident Fights Reborn.json")
-            SaveConfigCon = game.Players.PlayerRemoving:Connect(function(plr)
-                if plr.DisplayName == game.Players.LocalPlayer.DisplayName then
-                    Window:SaveConfig("zxcursedsocute","Trollge Incident Fights Reborn.json")
-                end
-	        end)
-		end
-	end
-})
-
-Settings:AddButton({
-	Name = 'Get Config',
-	Description = 'copies the current config to the clipboard',
-	Callback = function()
-		Window:GetConfig("zxcursedsocute/Trollge Incident Fights Reborn.json")
-	end,
-})
-
-Settings:AddInput({
-	Name = 'Input Config',
-	Description = '',
-	SaveConfig = true,
-	Callback = function(text)
-		Window:InputConfig("zxcursedsocute/Trollge Incident Fights Reborn.json",text)
-	end,
-})
-
-Window:Notification({
-	Name = 'Notfication',
-	Description = 'Game not found in the hub, please select the required script',
-	Type = 'Notification',
-	Duration = 10
-})
-Window:IsLoadConfig("zxcursedsocute/Trollge Incident Fights Reborn.json")
-
-Window:ScaleForMobileFixed()
